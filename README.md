@@ -47,6 +47,19 @@ Core routing benchmark outcomes remain simulation-based; a production deployment
 
 ### Shadow-mode decision ledger
 
+**Why would a router recommend a fallback after 34 successes in 34 tries?**
+[See the architecture and worked example](docs/shadow-routing.svg) or replay it
+with `python -m pytest -qs tests/test_shadow_walkthrough.py` in a test environment
+with the API dependencies, pytest and httpx installed.
+
+The test feeds synthetic outcomes to the API using a temporary store. For a
+high-complexity retrieval workload, only the small model has recorded outcomes.
+With latency within budget, the lower endpoint of its 95% Wilson interval crosses
+the configured 90% success floor between 34/34 and 35/35. The shadow recommendation
+changes from the verified cascade fallback to the small model. The caller keeps
+its active strategy throughout. The replay makes no model calls and provides no
+evidence about how the cascade would have performed.
+
 The API now includes a small production-facing observability path that lets an
 application evaluate a routing recommendation without changing the strategy it
 actually uses:

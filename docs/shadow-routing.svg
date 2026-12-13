@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500" role="img" aria-labelledby="title desc">
+<title id="title">Why 34 successful runs still triggered fallback</title>
+<desc id="desc">Synthetic shadow routing replay. Only the small model runs. Its recorded outcomes inform a shadow policy. With 34 successes the Wilson lower bound is below 90 percent, so it recommends a verified cascade. After 35 it recommends the small model. No outcome is observed for the cascade.</desc>
+<rect x="0" y="0" width="1200" height="1500" rx="0" fill="#FAF7EE"/>
+<text x="68" y="67" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#006E62" text-anchor="start" letter-spacing="2">ENTERPRISE AI WORKLOAD INTELLIGENCE</text>
+<text x="1132" y="67" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#102D32" text-anchor="end" letter-spacing="1">02   /   SHADOW ROUTING</text>
+<path d="M68 90H1132" fill="none" stroke="#102D32" stroke-width="2" stroke-dasharray="none"/>
+<text x="63" y="188" font-family="Georgia, sans-serif" font-size="93" font-weight="700" fill="#102D32" text-anchor="start" letter-spacing="-3">34 wins in 34 tries.</text>
+<text x="63" y="284" font-family="Georgia, sans-serif" font-size="89" font-weight="700" fill="#006E62" text-anchor="start" letter-spacing="-3">Still below 90%?</text>
+<text x="69" y="344" font-family="Arial, sans-serif" font-size="31" font-weight="400" fill="#466267" text-anchor="start" letter-spacing="0">A local replay with synthetic outcomes and a 90% success requirement.</text>
+<rect x="69.0" y="383" width="24" height="39" rx="4" fill="#006E62"/>
+<rect x="99.5" y="383" width="24" height="39" rx="4" fill="#006E62"/>
+<rect x="130.0" y="383" width="24" height="39" rx="4" fill="#006E62"/>
+<rect x="160.5" y="383" width="24" height="39" rx="4" fill="#006E62"/>
+<rect x="191.0" y="383" width="24" height="39" rx="4" fill="#006E62"/>
+<rect x="221.5" y="383" width="24" height="39" rx="4" fill="#006E62"/>
+<rect x="252.0" y="383" width="24" height="39" rx="4" fill="#006E62"/>
+<rect x="282.5" y="383" width="24" height="39" rx="4" fill="#006E62"/>
+<rect x="313.0" y="383" width="24" height="39" rx="4" fill="#006E62"/>
+<rect x="343.5" y="383" width="24" height="39" rx="4" fill="#006E62"/>
+<rect x="374.0" y="383" width="24" height="39" rx="4" fill="#006E62"/>
+<rect x="404.5" y="383" width="24" height="39" rx="4" fill="#006E62"/>
+<rect x="435.0" y="383" width="24" height="39" rx="4" fill="#006E62"/>
+<rect x="465.5" y="383" width="24" height="39" rx="4" fill="#006E62"/>
+<rect x="496.0" y="383" width="24" height="39" rx="4" fill="#006E62"/>
+<rect x="526.5" y="383" width="24" height="39" rx="4" fill="#006E62"/>
+<rect x="557.0" y="383" width="24" height="39" rx="4" fill="#006E62"/>
+<rect x="587.5" y="383" width="24" height="39" rx="4" fill="#006E62"/>
+<rect x="618.0" y="383" width="24" height="39" rx="4" fill="#006E62"/>
+<rect x="648.5" y="383" width="24" height="39" rx="4" fill="#006E62"/>
+<rect x="679.0" y="383" width="24" height="39" rx="4" fill="#006E62"/>
+<rect x="709.5" y="383" width="24" height="39" rx="4" fill="#006E62"/>
+<rect x="740.0" y="383" width="24" height="39" rx="4" fill="#006E62"/>
+<rect x="770.5" y="383" width="24" height="39" rx="4" fill="#006E62"/>
+<rect x="801.0" y="383" width="24" height="39" rx="4" fill="#006E62"/>
+<rect x="831.5" y="383" width="24" height="39" rx="4" fill="#006E62"/>
+<rect x="862.0" y="383" width="24" height="39" rx="4" fill="#006E62"/>
+<rect x="892.5" y="383" width="24" height="39" rx="4" fill="#006E62"/>
+<rect x="923.0" y="383" width="24" height="39" rx="4" fill="#006E62"/>
+<rect x="953.5" y="383" width="24" height="39" rx="4" fill="#006E62"/>
+<rect x="984.0" y="383" width="24" height="39" rx="4" fill="#006E62"/>
+<rect x="1014.5" y="383" width="24" height="39" rx="4" fill="#006E62"/>
+<rect x="1045.0" y="383" width="24" height="39" rx="4" fill="#006E62"/>
+<rect x="1075.5" y="383" width="24" height="39" rx="4" fill="#006E62"/>
+<rect x="1106.0" y="383" width="24" height="39" rx="4" fill="#BA472A"/>
+<rect x="68" y="472" width="1064" height="100" rx="12" fill="#102D32"/>
+<text x="98" y="515" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#FAF7EE" text-anchor="start" letter-spacing="0">Retrieval request</text>
+<text x="98" y="551" font-family="Arial, sans-serif" font-size="26" font-weight="400" fill="#FAF7EE" text-anchor="start" letter-spacing="0">High complexity  /  Low risk and sensitivity</text>
+<text x="1099" y="535" font-family="Courier New, sans-serif" font-size="28" font-weight="700" fill="#A0F3C7" text-anchor="end" letter-spacing="0">POST /shadow-route</text>
+<path d="M312 572v51m-10 -11l10 11 10 -11" fill="none" stroke="#102D32" stroke-width="4" stroke-dasharray="none"/>
+<path d="M888 572v51m-10 -11l10 11 10 -11" fill="none" stroke="#006E62" stroke-width="4" stroke-dasharray="none"/>
+<text x="93" y="663" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#102D32" text-anchor="start" letter-spacing="2">01   /   ACTIVE PATH</text>
+<text x="670" y="663" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#006E62" text-anchor="start" letter-spacing="2">02   /   SHADOW PATH</text>
+<text x="93" y="717" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="#102D32" text-anchor="start" letter-spacing="0">Small model route</text>
+<text x="670" y="717" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="#006E62" text-anchor="start" letter-spacing="0">Router advises</text>
+<text x="93" y="760" font-family="Arial, sans-serif" font-size="29" font-weight="400" fill="#466267" text-anchor="start" letter-spacing="0">Only this path gets an outcome.</text>
+<text x="670" y="760" font-family="Arial, sans-serif" font-size="29" font-weight="400" fill="#466267" text-anchor="start" letter-spacing="0">No second model call.</text>
+<path d="M312 785v48m-10 -11l10 11 10 -11" fill="none" stroke="#102D32" stroke-width="4" stroke-dasharray="none"/>
+<rect x="68" y="849" width="489" height="144" rx="12" fill="#E5EAE3"/>
+<text x="93" y="896" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#102D32" text-anchor="start" letter-spacing="0">Outcome ledger</text>
+<text x="93" y="936" font-family="Arial, sans-serif" font-size="26" font-weight="400" fill="#102D32" text-anchor="start" letter-spacing="0">Success, latency, estimated cost</text>
+<text x="93" y="972" font-family="Courier New, sans-serif" font-size="23" font-weight="700" fill="#006E62" text-anchor="start" letter-spacing="0">POST /telemetry/outcomes</text>
+<rect x="643" y="849" width="489" height="144" rx="12" fill="#D5F0E3"/>
+<text x="670" y="896" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#006E62" text-anchor="start" letter-spacing="0">Policy check</text>
+<text x="670" y="936" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="#102D32" text-anchor="start" letter-spacing="0">Check reliability and latency,</text>
+<text x="670" y="972" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="#102D32" text-anchor="start" letter-spacing="0">then rank eligible routes by cost.</text>
+<path d="M888 785v48m-10 -11l10 11 10 -11" fill="none" stroke="#006E62" stroke-width="4" stroke-dasharray="none"/>
+<path d="M557 922H635m-12 -10l12 10 -12 10" fill="none" stroke="#006E62" stroke-width="4" stroke-dasharray="none"/>
+<text x="600" y="1037" font-family="Arial, sans-serif" font-size="29" font-weight="400" fill="#466267" text-anchor="middle" letter-spacing="0">Earlier outcomes inform the next recommendation.</text>
+<rect x="0" y="1074" width="1200" height="426" rx="0" fill="#102D32"/>
+<text x="69" y="1131" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#FAF7EE" text-anchor="start" letter-spacing="2">SUCCESSES</text>
+<text x="389" y="1131" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#FAF7EE" text-anchor="start" letter-spacing="2">LOWER BOUND</text>
+<text x="745" y="1131" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#FAF7EE" text-anchor="start" letter-spacing="2">RECOMMENDATION</text>
+<path d="M68 1156H1132" fill="none" stroke="#507175" stroke-width="2" stroke-dasharray="none"/>
+<text x="69" y="1215" font-family="Arial, sans-serif" font-size="46" font-weight="700" fill="#FAF7EE" text-anchor="start" letter-spacing="0">34 / 34</text>
+<text x="389" y="1215" font-family="Arial, sans-serif" font-size="48" font-weight="700" fill="#FFAB88" text-anchor="start" letter-spacing="0">89.85%</text>
+<text x="745" y="1215" font-family="Arial, sans-serif" font-size="39" font-weight="700" fill="#FFAB88" text-anchor="start" letter-spacing="0">Verified cascade</text>
+<path d="M68 1250H1132" fill="none" stroke="#507175" stroke-width="2" stroke-dasharray="none"/>
+<text x="69" y="1309" font-family="Arial, sans-serif" font-size="46" font-weight="700" fill="#FAF7EE" text-anchor="start" letter-spacing="0">35 / 35</text>
+<text x="389" y="1309" font-family="Arial, sans-serif" font-size="48" font-weight="700" fill="#A0F3C7" text-anchor="start" letter-spacing="0">90.11%</text>
+<text x="745" y="1309" font-family="Arial, sans-serif" font-size="39" font-weight="700" fill="#A0F3C7" text-anchor="start" letter-spacing="0">Small model</text>
+<text x="69" y="1375" font-family="Arial, sans-serif" font-size="29" font-weight="400" fill="#FAF7EE" text-anchor="start" letter-spacing="0">The router checks the lower end of a 95% Wilson interval against 90%.</text>
+<path d="M68 1415H1132" fill="none" stroke="#507175" stroke-width="2" stroke-dasharray="none"/>
+<text x="69" y="1464" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#FAF7EE" text-anchor="start" letter-spacing="0">Richa Tigiripally</text>
+<text x="1132" y="1464" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#A0F3C7" text-anchor="end" letter-spacing="0">github.com/RichaShiny/enterprise-ai-workload-intelligence</text>
+</svg>
