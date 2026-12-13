@@ -1,6 +1,9 @@
 from dataclasses import dataclass
+from typing import Protocol
 
-from src.telemetry.store import TelemetryStore
+
+class History(Protocol):
+    def load(self) -> list[dict]: ...
 
 
 @dataclass
@@ -23,7 +26,7 @@ class PerformanceEstimate:
 class TelemetryEstimator:
     def __init__(
         self,
-        store: TelemetryStore,
+        store: History,
         min_samples: int = 5,
     ):
         self.store = store
@@ -36,7 +39,30 @@ class TelemetryEstimator:
         sensitivity: str,
         strategy: str,
     ) -> PerformanceEstimate | None:
-        events = self.store.load()
+        return self.estimate_many(task_type, complexity, sensitivity, [strategy])[strategy]
+
+    def estimate_many(
+        self, task_type: str, complexity: str, sensitivity: str, strategies: list[str],
+    ) -> dict[str, PerformanceEstimate | None]:
+        """Compare all candidates using one fresh snapshot per decision."""
+        aggregate = getattr(self.store, "routing_summary", None)
+        if aggregate is not None:
+            rows = aggregate(task_type, complexity, sensitivity, strategies, self.min_samples)
+            estimates = {row["strategy"]: PerformanceEstimate(
+                task_type=task_type, complexity=complexity, sensitivity=sensitivity, **row
+            ) for row in rows}
+            return {strategy: estimates.get(strategy) for strategy in strategies}
+
+        by_strategy = {strategy: [] for strategy in strategies}
+        for event in self.store.load():
+            if event["strategy"] in by_strategy:
+                by_strategy[event["strategy"]].append(event)
+        return {
+            strategy: self._from_events(events, task_type, complexity, sensitivity, strategy)
+            for strategy, events in by_strategy.items()
+        }
+
+    def _from_events(self, events, task_type, complexity, sensitivity, strategy):
 
         match_levels = self._build_match_levels(
             task_type=task_type,

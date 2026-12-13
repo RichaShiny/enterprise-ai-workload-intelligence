@@ -29,4 +29,4 @@ jobs:
       - name: Verify retries, routing thresholds and spans
         env:
           TEST_TELEMETRY_DATABASE_URL: postgresql://postgres:ci-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/postgres
-        run: python -m pytest -q tests/test_outcome_delivery.py tests/test_shadow_walkthrough.py tests/test_routing_tracing.py
+        run: python -m pytest -q tests/test_outcome_delivery.py tests/test_shadow_walkthrough.py tests/test_routing_tracing.py tests/test_routing_snapshot.py tests/test_strategy_selector.py tests/test_telemetry_estimator.py

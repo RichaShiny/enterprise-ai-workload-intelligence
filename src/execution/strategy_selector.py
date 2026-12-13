@@ -6,7 +6,7 @@ from src.telemetry.confidence import (
 from src.telemetry.estimator import TelemetryEstimator
 from src.telemetry.prior import (
     RoutingPrior,
-    build_routing_prior,
+    prior_from_estimate,
 )
 
 
@@ -48,16 +48,10 @@ class StrategySelector:
         complexity: str,
         sensitivity: str,
     ) -> StrategyDecision:
-        priors = {
-            strategy: build_routing_prior(
-                estimator=self.estimator,
-                task_type=task_type,
-                complexity=complexity,
-                sensitivity=sensitivity,
-                strategy=strategy,
-            )
-            for strategy in STRATEGIES
-        }
+        estimates = self.estimator.estimate_many(
+            task_type, complexity, sensitivity, STRATEGIES
+        )
+        priors = {name: prior_from_estimate(estimates[name]) for name in STRATEGIES}
 
         observed = [
             (strategy, prior)
