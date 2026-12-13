@@ -9,3 +9,5 @@ transformers
 torch
 peft
 accelerate
+# Offline contextual bandit evaluation
+-r requirements-bandit.txt
