@@ -30,7 +30,7 @@ from src.policy_assistant.lifecycle import decide_policy_response
 from src.policy_assistant.service import APPROVED_POLICIES, ApprovedPolicyAssistant, PolicyDocument
 from src.telemetry.estimator import TelemetryEstimator
 from src.telemetry.schema import TelemetryEvent
-from src.telemetry.store import TelemetryStore
+from src.telemetry.store import OutcomeConflict, TelemetryStore, configured_store
 from src.telemetry.tracing import operation, tracing_lifespan
 
 app = FastAPI(
@@ -57,6 +57,8 @@ class ShadowRouteRequest(RouteRequest):
 
 
 class OutcomeRequest(BaseModel):
+    model_config = {"allow_inf_nan": False}
+
     workload_id: str
     task_type: str
     complexity: str = "medium"
@@ -72,7 +74,8 @@ class OutcomeRequest(BaseModel):
     verification_confidence: float | None = Field(default=None, ge=0, le=1)
     estimated_cost_usd: float | None = Field(default=None, ge=0)
     success: bool | None = None
-    decision_id: str | None = None
+    decision_id: str | None = Field(default=None, min_length=1)
+    attempt_id: str | None = Field(default=None, min_length=1, max_length=128)
     recommended_strategy: str | None = None
     routing_source: str | None = None
     shadow_mode: bool = False
@@ -198,9 +201,7 @@ class LedgerTraceRequest(BaseModel):
         return self
 
 
-telemetry_store = TelemetryStore(
-    os.getenv("TELEMETRY_PATH", "data/telemetry/events.jsonl")
-)
+telemetry_store = configured_store()
 semantic_reranking_enabled = os.getenv("POLICY_SEMANTIC_RERANKING_ENABLED", "false").lower() == "true"
 
 
@@ -640,7 +641,13 @@ def record_outcome(request: OutcomeRequest):
     """Record the observed result of an execution for later policy evaluation."""
     with operation(app, "routing.record_outcome") as span:
         event = TelemetryEvent(**request.model_dump())
-        telemetry_store.log(event)
+        try:
+            original = telemetry_store.log(event)
+        except OutcomeConflict:
+            raise HTTPException(409, "Execution identity already has a different outcome.") from None
+        if original is not None:
+            event.timestamp = original
+            span.set_attribute("outcome.replayed", True)
         span.set_attribute("outcome.shadow_mode", event.shadow_mode)
         span.set_attribute("outcome.latency_ms", event.latency_ms)
         if event.success is not None:
@@ -649,6 +656,7 @@ def record_outcome(request: OutcomeRequest):
             span.set_attribute("outcome.estimated_cost_usd", event.estimated_cost_usd)
     return {
         "recorded": True,
+        "replayed": original is not None,
         "workload_id": event.workload_id,
         "decision_id": event.decision_id,
         "timestamp": event.timestamp,
