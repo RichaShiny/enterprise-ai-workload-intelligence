@@ -1123,6 +1123,11 @@ The experiment demonstrates the randomized evaluation and analysis framework tha
 
 ## Causal Evaluation Under Observational Routing
 
+[Run the contextual bandit experiment](docs/contextual-router.md) to compare
+a frozen UCB-trained router and a fixed policy on separate randomized logs.
+The example reports IPS, self-normalized IPS, effective sample size and a
+paired uncertainty interval against known synthetic ground truth.
+
 Randomized experiments provide the cleanest way to estimate the effect of a routing policy, but historical enterprise telemetry is rarely randomized.
 
 In practice, routing decisions may depend on workload characteristics such as:
