@@ -18,6 +18,7 @@ jobs:
           docker run --detach --name routing-check --network none -e PORT=8000 routing-api:check
           docker exec routing-check python -m pip check
           docker exec routing-check python scripts/check_api.py
+          docker exec routing-check python scripts/check_deployment.py --base http://127.0.0.1:8000
       - name: Show startup logs
         if: failure()
         run: docker logs routing-check || true

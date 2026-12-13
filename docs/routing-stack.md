@@ -59,3 +59,11 @@ For PostgreSQL tests set TEST_TELEMETRY_DATABASE_URL to a disposable
 database. Tests insert synthetic records. The Docker build uses the uv
 lockfile. Regenerate with the command at the top of requirements-api.lock
 after editing requirements-api.txt. Add --upgrade to intentionally refresh pins.
+
+## Verify the public release
+
+Run `python3 scripts/check_deployment.py` after a Render deployment. It reads
+only the public health and OpenAPI endpoints and exits nonzero if the service
+is healthy but lacks the retry-aware outcome contract. Use `--base
+http://127.0.0.1:18000` for the local stack. A passing schema check does not
+prove a particular commit is deployed or that a database is configured.
