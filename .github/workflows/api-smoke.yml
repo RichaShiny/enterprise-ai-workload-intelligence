@@ -1,0 +1,26 @@
+name: API image smoke test
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: docker build -t routing-api:check .
+      - name: Test the image's default startup command
+        run: |
+          docker run --detach --name routing-check --network none -e PORT=8000 routing-api:check
+          docker exec routing-check python -m pip check
+          docker exec routing-check python scripts/check_api.py
+      - name: Show startup logs
+        if: failure()
+        run: docker logs routing-check || true
+      - name: Remove test container
+        if: always()
+        run: docker rm -f routing-check || true
