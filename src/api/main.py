@@ -31,8 +31,10 @@ from src.policy_assistant.service import APPROVED_POLICIES, ApprovedPolicyAssist
 from src.telemetry.estimator import TelemetryEstimator
 from src.telemetry.schema import TelemetryEvent
 from src.telemetry.store import TelemetryStore
+from src.telemetry.tracing import operation, tracing_lifespan
 
 app = FastAPI(
+    lifespan=tracing_lifespan,
     title="Enterprise AI Workload Intelligence",
     description="Production-style API for workload-aware AI routing.",
     version="1.0.0",
@@ -404,7 +406,10 @@ def workload_execution_summary():
 
 @app.post("/route")
 def route_workload(request: RouteRequest):
-    recommendation = select_recommendation(request)
+    with operation(app, "routing.route") as span:
+        recommendation = select_recommendation(request)
+        span.set_attribute("routing.source", recommendation["routing_source"])
+        span.set_attribute("routing.strategy", recommendation["recommended_strategy"])
 
     return {
         "task_type": request.task_type,
@@ -418,13 +423,18 @@ def route_workload(request: RouteRequest):
 @app.post("/shadow-route")
 def shadow_route(request: ShadowRouteRequest):
     """Recommend a strategy without changing the caller's active execution."""
-    recommendation = select_recommendation(request)
-    recommended_strategy = recommendation["recommended_strategy"]
+    with operation(app, "routing.shadow") as span:
+        recommendation = select_recommendation(request)
+        recommended_strategy = recommendation["recommended_strategy"]
+        disagrees = recommended_strategy != request.active_strategy
+        span.set_attribute("routing.source", recommendation["routing_source"])
+        span.set_attribute("routing.strategy", recommended_strategy)
+        span.set_attribute("routing.disagrees", disagrees)
     return {
         "decision_id": str(uuid4()),
         "active_strategy": request.active_strategy,
         "recommended_strategy": recommended_strategy,
-        "disagrees_with_active_strategy": recommended_strategy != request.active_strategy,
+        "disagrees_with_active_strategy": disagrees,
         "mode": "shadow",
         "recommendation": recommendation,
         "next_step": "Execute your active strategy, then POST its content-free outcome to /telemetry/outcomes.",
@@ -628,8 +638,15 @@ def answer_decision_question(request: DecisionAssistantRequest):
 @app.post("/telemetry/outcomes", status_code=201)
 def record_outcome(request: OutcomeRequest):
     """Record the observed result of an execution for later policy evaluation."""
-    event = TelemetryEvent(**request.model_dump())
-    telemetry_store.log(event)
+    with operation(app, "routing.record_outcome") as span:
+        event = TelemetryEvent(**request.model_dump())
+        telemetry_store.log(event)
+        span.set_attribute("outcome.shadow_mode", event.shadow_mode)
+        span.set_attribute("outcome.latency_ms", event.latency_ms)
+        if event.success is not None:
+            span.set_attribute("outcome.success", event.success)
+        if event.estimated_cost_usd is not None:
+            span.set_attribute("outcome.estimated_cost_usd", event.estimated_cost_usd)
     return {
         "recorded": True,
         "workload_id": event.workload_id,

@@ -72,6 +72,30 @@ success and latency limits, every candidate strategy, and the reason a
 candidate was excluded. This makes a recommendation reviewable instead of
 asking an operator to trust an opaque score.
 
+### Optional OpenTelemetry traces
+
+Install `requirements-api.txt` and run the API with an OTLP/HTTP trace receiver.
+Export is off by default. For a local collector, start the service with
+
+```bash
+OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=http://localhost:4318/v1/traces \
+  uvicorn src.api.main:app
+```
+
+Set the full traces URL, including the path. Use a trusted receiver and HTTPS
+outside localhost. Set `OTEL_SDK_DISABLED=true` or remove the endpoint to disable
+export on restart. The service batches spans and flushes them during shutdown.
+
+- `routing.route` and `routing.shadow` report the policy source and recommended
+  strategy. Shadow spans also report whether the caller's strategy differed.
+- `routing.record_outcome` reports shadow mode, execution latency and, when
+  supplied, success and estimated cost. Span duration measures the API operation.
+
+These spans omit request bodies, caller-supplied strings, IDs from the ledger
+and exception details. The SDK can add resource metadata. Separate HTTP requests
+produce independent spans. The router still reads outcomes from the local
+telemetry store and never queries the trace collector.
+
 ### Operator console
 
 Open `/console` on the running API to use the browser interface. It lets an
