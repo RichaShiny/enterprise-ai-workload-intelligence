@@ -47,9 +47,17 @@ Core routing benchmark outcomes remain simulation-based; a production deployment
 
 ### Shadow-mode decision ledger
 
+The application keeps its active strategy while FastAPI recommends a route.
+Recorded outcomes inform later decisions. With OpenTelemetry enabled, the API
+also exports decision and outcome spans to an OTLP receiver.
+
+[![Shadow routing sequence showing the application, FastAPI, the outcome ledger and a local OpenTelemetry receiver](docs/shadow-routing.svg)](docs/shadow-routing.svg)
+
+*The 72 spans shown came from a local synthetic replay and one additional
+`/route` check. Click the diagram to enlarge it.*
+
 **Why would a router recommend a fallback after 34 successes in 34 tries?**
-[See the architecture and worked example](docs/shadow-routing.svg) or replay it
-with `python -m pytest -qs tests/test_shadow_walkthrough.py` in a test environment
+Replay the example with `python -m pytest -qs tests/test_shadow_walkthrough.py` in a test environment
 with the API dependencies, pytest and httpx installed.
 
 The test feeds synthetic outcomes to the API using a temporary store. For a
