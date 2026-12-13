@@ -38,6 +38,7 @@ class TelemetryEvent:
     context_units: int | None = None
 
     timestamp: str = ""
+    attempt_id: str | None = None
 
     def __post_init__(self):
         if not self.timestamp:

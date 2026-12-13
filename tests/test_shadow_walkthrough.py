@@ -42,7 +42,13 @@ def test_shadow_recommendation_crosses_success_floor(tmp_path, monkeypatch):
                 routing_source=decision["routing_source"], shadow_mode=True, success=True,
                 latency_ms=250, estimated_cost_usd=0.002,
             )
-            assert client.post("/telemetry/outcomes", json=outcome).status_code == 201
+            receipt = client.post("/telemetry/outcomes", json=outcome)
+            assert receipt.status_code == 201
+            if previous == 33:
+                retry = client.post("/telemetry/outcomes", json=outcome).json()
+                assert retry["replayed"]
+                assert retry["timestamp"] == receipt.json()["timestamp"]
+                assert client.get("/insights").json()["completed_outcomes"] == 34
 
         summary = client.get("/insights").json()
         assert summary["completed_outcomes"] == 35

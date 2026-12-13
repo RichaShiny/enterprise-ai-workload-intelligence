@@ -1,0 +1,45 @@
+# Isolated local demonstration. Only the API and Phoenix UI bind to loopback.
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: routing
+      POSTGRES_PASSWORD: demo-local-only
+    volumes:
+      - outcomes:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d routing"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  phoenix:
+    environment:
+      PHOENIX_ENABLE_AUTH: "false"  # Loopback-only synthetic demo.
+    image: arizephoenix/phoenix@sha256:e45e02e58beb664c52af2f251cd808c5ee5326caa5ee2868fc9bf01e72ae41ed
+    ports:
+      - "127.0.0.1:16006:6006"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:6006/')"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+      phoenix:
+        condition: service_healthy
+    environment:
+      TELEMETRY_DATABASE_URL: postgresql://postgres:demo-local-only@db:5432/routing
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://phoenix:6006/v1/traces
+      POLICY_SUMMARY_ENABLED: "false"
+    ports:
+      - "127.0.0.1:18000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+volumes:
+  outcomes:

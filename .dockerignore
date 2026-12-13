@@ -6,3 +6,8 @@ __pycache__/
 .env
 .pytest_cache/
 results/qwen_routing_lora/
+data/telemetry/
+data/*.sqlite3*
+data/policy_changes/
+data/routing_release_reports/
+.env.*

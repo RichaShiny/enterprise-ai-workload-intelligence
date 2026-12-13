@@ -45,6 +45,13 @@ curl -X POST http://localhost:8000/policy-assistant \
 
 Core routing benchmark outcomes remain simulation-based; a production deployment would replace synthetic tool-performance assumptions with observed telemetry collected through shadow traffic and controlled rollout.
 
+### Run the local routing lab
+
+[Start PostgreSQL and Phoenix with Docker Compose](docs/routing-stack.md).
+Replay a delivery, verify that it adds just one outcome and inspect both
+spans. Include the decision ID on retries and use a distinct attempt ID for
+each genuine execution. The default deployment still uses the JSONL store.
+
 ### Shadow-mode decision ledger
 
 The application keeps its active strategy while FastAPI recommends a route.
