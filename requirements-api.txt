@@ -1,6 +1,9 @@
 fastapi
 uvicorn
 pydantic
+numpy
+pandas
+scikit-learn
 
 opentelemetry-sdk>=1.30,<2
 opentelemetry-exporter-otlp-proto-http>=1.30,<2
