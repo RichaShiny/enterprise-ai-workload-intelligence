@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from src.telemetry.estimator import TelemetryEstimator
+from src.telemetry.estimator import PerformanceEstimate, TelemetryEstimator
 
 
 @dataclass
@@ -28,6 +28,10 @@ def build_routing_prior(
         strategy=strategy,
     )
 
+    return prior_from_estimate(estimate)
+
+
+def prior_from_estimate(estimate: PerformanceEstimate | None) -> RoutingPrior:
     if estimate is None:
         return RoutingPrior(
             success_probability=None,
